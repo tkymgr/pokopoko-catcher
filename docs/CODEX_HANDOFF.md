@@ -16,7 +16,7 @@
 
 ユーザーの「mahjong同様、個人用GitHubでPages公開」の指定に対し、mahjongの個人リポジトリが`tkymgr/mahjong`であることと、個人用の認証を確認。仕事用の既定アカウントを切り替えず、Pages設定を準備した。`.github/workflows/pages.yml`は同じ公式Actionの固定SHAを使い、Node 24でnpm ci→check→dist配信。Viteのbaseは`./`。本フォルダーをmainブランチのGitリポジトリとして初期化し、Gitの名前・メール・SSH設定はmahjongのローカル設定を引き継いだ。認証トークンはソースへコピーしていない。
 
-ユーザーから公開リポジトリの作成・push・Pages公開までの許可を得た。公開作業を進行中。現時点で予定URLを公開済みと説明しない。予定は`tkymgr/pokopoko-catcher`と`https://tkymgr.github.io/pokopoko-catcher/`。詳細はGITHUB_PAGES.md。
+ユーザーから公開リポジトリの作成・push・Pages公開までの許可を得て、**公開を完了**した。ソースは`https://github.com/tkymgr/pokopoko-catcher`、ゲームは`https://tkymgr.github.io/pokopoko-catcher/`。初回commitは`7621506`、Actions run `46000095184`でLinuxの42件のテスト・型確認・ビルド・配信が成功。公開URLとJS・CSS・6種PNGのHTTP 200を確認。Chromeで公開ページの8匹・クジラ・物理アーム・操作可能状態の描画を確認した。ローカル本番ビルドのサブパスでも再読み込みによって別の山になることを確認。実機と聴音は未実施。認証情報や.git・node_modules・distはpushしていない。GitHub PagesのSourceはworkflowに設定済み。詳細はGITHUB_PAGES.md。
 
 ## 追加改訂：ドラゴンによる穴詰まり（2026-11-27）
 

@@ -72,4 +72,9 @@ npm run dev
 
 ## GitHub Pages
 
-個人アカウント`tkymgr`のGitHub Pages向けに、公式Actionsでテスト・ビルド後に`dist/`を配信する設定を用意しています。Viteの相対パス設定で`/pokopoko-catcher/`配下にも対応しています。公開先と実際の公開状況は[公開手順](docs/GITHUB_PAGES.md)を参照してください。
+個人アカウント`tkymgr`で公開しています。
+
+- ゲーム：[ぽこぽこキャッチャー](https://tkymgr.github.io/pokopoko-catcher/)
+- ソース：[tkymgr/pokopoko-catcher](https://github.com/tkymgr/pokopoko-catcher)
+
+`main`へpushすると、公式Actionsで42件のテスト・型確認・本番ビルドを通した後、`dist/`をPagesへ配信します。詳細は[公開手順](docs/GITHUB_PAGES.md)を参照してください。
