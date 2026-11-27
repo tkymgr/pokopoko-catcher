@@ -15,7 +15,7 @@ export interface CatcherSnapshot {
 }
 export interface CatcherAdapter {
   snapshot(): CatcherSnapshot;
-  command(x: number, y: number, closed: boolean, assist: boolean): void;
+  command(x: number, y: number, closed: boolean, assist: boolean, force:number): void;
   takeCatches(): CatchEvent[];
   removePrize(id: string): void;
   refill(): void;

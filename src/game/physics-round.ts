@@ -1,3 +1,4 @@
+import { GRIP, type GripTuning } from './grip.ts';
 import { createProgress, MAX_COUNT } from './game.ts';
 import type { Phase, Progress, RoundResult } from './types.ts';
 import { CABINET, toScreen, toWorldX, type CatcherAdapter, type CatcherSnapshot, type Pose } from '../physics/contracts.ts';
@@ -26,7 +27,11 @@ export class PhysicsRound {
   private awarded=new Set<string>();
   private initialY=new Map<string,number>();
   private world:CatcherAdapter;
-  constructor(world:CatcherAdapter,progress=createProgress()) {
+  private strongGrip=false;
+  private drawGrip:()=>number;
+  private grip:Readonly<GripTuning>;
+  constructor(world:CatcherAdapter,progress=createProgress(),drawGrip:()=>number=Math.random,grip:Readonly<GripTuning>=GRIP) {
+    this.drawGrip=drawGrip;this.grip=grip;
     this.world=world;
     this.progress={...progress,collection:{...progress.collection},settings:{...progress.settings}};
     this.send();
@@ -46,6 +51,8 @@ export class PhysicsRound {
       const nearest=this.world.snapshot().prizes.sort((a,b)=>Math.abs(a.x-this.targetX)-Math.abs(b.x-this.targetX))[0];
       if(nearest&&Math.abs(nearest.x-this.targetX)<1.1)this.targetX=nearest.x;
     }
+    const roll=this.progress.settings.assist?1:this.drawGrip();
+    this.strongGrip=Number.isFinite(roll)&&roll>=0&&roll<this.grip.strongChance;
     this.progress={...this.progress,attempts:countUp(this.progress.attempts)};
     this.round++;this.result=null;this.roundWon=null;this.hadLifted=false;this.liftedId=null;
     this.initialY=new Map(this.world.snapshot().prizes.map(p=>[p.id,p.y]));
@@ -62,7 +69,12 @@ export class PhysicsRound {
     this.send();
   }
   private transition(phase:Phase) {this.phase=phase;this.elapsed=0;}
-  private send() {this.world.command(this.targetX,this.targetY,this.closed,this.progress.settings.assist);}
+  private send() {
+    const assist=this.progress.settings.assist;
+    const weak=this.phase==='closing'?this.grip.closeForce:this.phase==='lifting'?this.grip.liftForce:this.grip.weakForce;
+    const force=assist?this.grip.assistForce:this.strongGrip?this.grip.strongForce:weak;
+    this.world.command(this.targetX,this.targetY,this.closed,assist,force);
+  }
   private atHome(s:CatcherSnapshot) {return Math.abs(s.carrier.x-CABINET.homeX)<.015&&Math.abs(s.carrier.y-CABINET.homeY)<.015;}
   private returning() {
     // Lift the empty claw first, then travel horizontally to the starting point.

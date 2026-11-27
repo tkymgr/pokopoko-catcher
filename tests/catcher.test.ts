@@ -10,24 +10,24 @@ import { loadProgress, saveProgress } from '../src/game/storage.ts';
 import type { Progress, StorageLike, ToyKind } from '../src/game/types.ts';
 
 Object.assign(globalThis,{Ammo});
-function setup(fps=60,kinds:ToyKind[]=['bear'],assist=false,saved?:Progress,layout:'pile'|'line'='line',pileSeed=1) {
+function setup(fps=60,kinds:ToyKind[]=['bear'],assist=false,saved?:Progress,layout:'pile'|'line'='line',pileSeed=1,gripRoll=.5) {
   const canvas={width:1,height:1,id:'catcher-test',addEventListener(){},removeEventListener(){}} as unknown as HTMLCanvasElement;
   const app=new pc.AppBase(canvas), options=new pc.AppOptions();
   options.graphicsDevice=new pc.NullGraphicsDevice(canvas);
   options.componentSystems=[pc.CollisionComponentSystem,pc.RigidBodyComponentSystem,pc.JointComponentSystem];
   app.init(options);app.systems.rigidbody!.onLibraryLoaded();
   const world=new CatcherWorld(app,kinds,layout,pileSeed),progress=saved??createProgress();if(!saved)progress.settings.assist=assist;
-  const game=new PhysicsRound(world,progress);
+  const game=new PhysicsRound(world,progress,()=>gripRoll);
   app.on('update',(dt:number)=>{world.step(dt);game.tick(dt);});
   const wait=(seconds:number)=>{for(let n=0;n<seconds*fps;n++)app.update(1/fps);};
   const until=(condition:()=>boolean)=>{for(let n=0;n<fps*100;n++){if(condition())return;app.update(1/fps);}throw Error('stalled '+game.phase);};
   return {app,world,game,wait,until,dispose:()=>{world.dispose();app.destroy();}};
 }
 
-test('a contact-based round travels home with consistent award rules at 30/60/120Hz',()=>{
+test('a strong contact-based round travels home with consistent award rules at 30/60/120Hz',()=>{
   let successes=0;
   for(const fps of [30,60,120]) {
-    const run=setup(fps);
+    const run=setup(fps,['bear'],false,undefined,'line',1,0);
     try {
       run.wait(1);
       assert.ok(Math.abs(run.game.snapshot().claw.x-CHUTE_SCREEN.center)<.1);
@@ -48,7 +48,7 @@ test('a contact-based round travels home with consistent award rules at 30/60/12
 });
 
 test('empty grabs return automatically, lock input and finish at home while prizes keep their physical poses',()=>{
-  const run=setup();
+  const run=setup(60,['bear'],false,undefined,'line',1,0);
   try {
     run.wait(1);run.game.aimAt(80);run.game.grab();
     run.until(()=>run.game.phase==='returning');

@@ -89,12 +89,12 @@ export class CatcherWorld implements CatcherAdapter {
       this.body(e,'dynamic',art.mass);this.prizes.set(id,{entity:e,kind,contactAt:-Infinity});
     });
   }
-  command(x:number,y:number,closed:boolean,assist:boolean) {
-    if(!Number.isFinite(x+y))return;
+  command(x:number,y:number,closed:boolean,assist:boolean,force=8.5) {
+    if(!Number.isFinite(x+y+force))return;
     this.target={x:pc.math.clamp(x,CABINET.minX,CABINET.maxX),y:pc.math.clamp(y,1.3,CABINET.homeY),closed,assist};
     this.joints.slice(1).forEach((e,i)=>{
       e.joint!.motorSpeed=(i===0?1:-1)*(closed?37:-37);
-      e.joint!.maxMotorForce=assist?12:8.5;
+      e.joint!.maxMotorForce=closed?pc.math.clamp(force,.05,12):8.5;
     });
   }
   /** Called once per app update; PlayCanvas alone steps all dynamic bodies. */
