@@ -1,0 +1,255 @@
+{
+  "date": "2026-11-28",
+  "status": "approved; integrated into the game",
+  "entries": [
+    {
+      "kind": "melon-soda-penguin",
+      "name": "メロンソーダのペンギン",
+      "approved_on": "2026-11-28",
+      "file": "public/art/melon-soda-penguin.png",
+      "sha256": "187b3915a2b25bcc714ea6891fdc70296a3625f8582f36fdc78d3d8bc38568f0",
+      "size": [
+        1199,
+        1312
+      ],
+      "visible_bounds_alpha_128": [
+        246,
+        116,
+        914,
+        1246
+      ],
+      "tool": "built-in image_gen",
+      "copied_unchanged": true,
+      "prompts_in_order": [
+        "Use case: stylized-concept. Asset type: ONE proposed new plush-prize mascot illustration for ぽこぽこキャッチャー.\n\nInput image 1 (rabbit.png) and input image 2 (bear.png) are the exact STYLE REFERENCES. Match these two existing sprites very closely, as if drawn by the SAME illustrator in the SAME session: the same bold dark warm chocolate-brown line color and rounded line thickness relative to the body, muted milky pastel colors, simple brown dot eyes, softly blushed cheeks, small friendly open smile, short rounded limbs, and charming large-head/small-body proportions. Flat 2D children's picture-book/game art with only the reference's restrained soft color variation. The new penguin must belong beside these exact rabbit and bear assets. Do not use the earlier proposed penguin or its large teardrop hairstyle, rain boots, scarf, glossy highlights or visual style.\n\nPrimary request: メロンソーダのペンギン — a melon-soda-themed baby penguin, dressed in a distinctive dessert outfit.\nDesign: pale soft mint-green penguin body; a warm creamy-white face mask and tummy; very small pale-apricot beak and short webbed feet; plump little flippers resting beside the outfit. Give it the rabbit reference's small simple round chocolate eyes and a welcoming little smile with a pink mouth, with round soft pink cheeks. Keep enough visible penguin anatomy to clearly read as a penguin, not a generic round mascot.\nAttached headwear: a soft vanilla-ice-cream scoop beret with a scalloped cream brim, topped with one small coral-red cherry and a short brown cherry stem; one SHORT cream-and-pastel-pink striped soda straw tucked at an angle into the beret. The straw is compact, no longer than one third of the head width.\nOutfit: a melon-soda-green rounded little romper, a creamy scalloped bib panel with three small pale soda-bubble dots, and a small mint-and-cream gingham bow tie. Take the thoughtful costume construction from the references: clearly outlined collar, bib, garment hem and tiny buttons. The costume should feel like a melon-soda float, NOT a transparent drinking glass and NOT realistic liquid. Keep the palette quiet and milky; cherry is the one small vivid accent.\n\nComposition: full body, front view, centered upright neutral standing pose like the reference bear, both flippers and both feet visible, 10% clear margin on every side, nothing cropped. Exactly one character; no labels, writing, scenery or other characters.\nOutput: genuinely transparent alpha background. Character fills fully opaque. Crisp antialiased silhouette. No brown halo, outer glow, ground shadow, backdrop, black fill, vignette, white sticker edge or baked checkerboard. Preserve the reference images unchanged; use them as style guides only.\nAvoid: 3D toy/product photography, fluffy fur rendering, plastic sheen, strong gradients, highly rendered shading, huge sparkling anime eyes, generic emoji simplification, oversized accessories, detached bubbles or decorations.",
+        "Use case: precise-object-edit. Edit target: the supplied mint-green melon-soda penguin character design. Make ONE SMALL correction only: add a small pale-apricot penguin upper beak immediately above the existing open pink smiling mouth, in the center of the face. The upper beak should be a softly rounded shallow triangle / little rounded bill, outlined in the exact same thick warm chocolate brown, about the width of one eye or slightly wider, and clearly separate from the white face. Keep the existing cheerful pink mouth beneath it so the penguin is smiling.\n\nPreserve EVERYTHING ELSE exactly: entire silhouette, composition, head and body proportions, small dot eyes, rosy cheeks, vanilla ice cream beret with red cherry and short striped straw, gingham green bow, cream scalloped bib with three bubble dots, melon-green romper with buttons, flippers and webbed feet, original muted milky pastel colors and gentle flat 2D shading. No added objects or text. Do not redesign, enlarge the eyes, or add gloss. Keep full body and margins. Genuinely transparent alpha background, crisp edges, no halo or shadow.",
+        "Use case: precise-object-edit. Edit only the central beak/mouth area of this supplied melon-soda penguin design. The current face mistakenly has a small apricot beak stacked above a separate pink smiling mouth. REMOVE the entire pink open mouth, its brown U-shaped outline and all smile/tongue marks. Restore that region to the surrounding smooth cream face color. Give the penguin ONLY ONE small CLOSED pale-apricot beak, softly rounded triangular/lozenge shape with the same warm thick brown contour. Position this single beak centrally between the two eyes, just slightly below their horizontal centerline, approximately halfway between the pink cheek centers vertically. Keep it small and friendly. No separate smile or mouth underneath, no pink mouth interior, no tongue, no extra nose. The closed beak is the entire mouth.\n\nPreserve everything else: exact character identity, dot eyes, rosy cheeks, full silhouette, mint-green and cream palette, ice-cream beret with cherry and striped straw, gingham bow tie, scalloped bib and three bubble dots, outfit buttons, flippers and feet, pose, dimensions, framing and gentle flat 2D shading. No redesign, additional accessories, text or glow. Keep genuinely transparent background and full character visible."
+      ],
+      "generation_history": [
+        {
+          "date": "2026-11-28",
+          "status": "design proposal; awaiting user review; not integrated or published",
+          "tool": "built-in image_gen",
+          "name": "メロンソーダのペンギン",
+          "file": "melon-soda-penguin-v1.png",
+          "references": [
+            "public/art/rabbit.png",
+            "public/art/bear.png"
+          ],
+          "source": "/Users/t-shimada/.codex/generated_images/01a21ada-3eeb-7db3-a1b4-149c7fc6a1ab/exec-6e4b9244-6ea0-4d72-9c4a-c6d3c97d4a4b.png",
+          "initial_prompt": "Use case: stylized-concept. Asset type: ONE proposed new plush-prize mascot illustration for ぽこぽこキャッチャー.\n\nInput image 1 (rabbit.png) and input image 2 (bear.png) are the exact STYLE REFERENCES. Match these two existing sprites very closely, as if drawn by the SAME illustrator in the SAME session: the same bold dark warm chocolate-brown line color and rounded line thickness relative to the body, muted milky pastel colors, simple brown dot eyes, softly blushed cheeks, small friendly open smile, short rounded limbs, and charming large-head/small-body proportions. Flat 2D children's picture-book/game art with only the reference's restrained soft color variation. The new penguin must belong beside these exact rabbit and bear assets. Do not use the earlier proposed penguin or its large teardrop hairstyle, rain boots, scarf, glossy highlights or visual style.\n\nPrimary request: メロンソーダのペンギン — a melon-soda-themed baby penguin, dressed in a distinctive dessert outfit.\nDesign: pale soft mint-green penguin body; a warm creamy-white face mask and tummy; very small pale-apricot beak and short webbed feet; plump little flippers resting beside the outfit. Give it the rabbit reference's small simple round chocolate eyes and a welcoming little smile with a pink mouth, with round soft pink cheeks. Keep enough visible penguin anatomy to clearly read as a penguin, not a generic round mascot.\nAttached headwear: a soft vanilla-ice-cream scoop beret with a scalloped cream brim, topped with one small coral-red cherry and a short brown cherry stem; one SHORT cream-and-pastel-pink striped soda straw tucked at an angle into the beret. The straw is compact, no longer than one third of the head width.\nOutfit: a melon-soda-green rounded little romper, a creamy scalloped bib panel with three small pale soda-bubble dots, and a small mint-and-cream gingham bow tie. Take the thoughtful costume construction from the references: clearly outlined collar, bib, garment hem and tiny buttons. The costume should feel like a melon-soda float, NOT a transparent drinking glass and NOT realistic liquid. Keep the palette quiet and milky; cherry is the one small vivid accent.\n\nComposition: full body, front view, centered upright neutral standing pose like the reference bear, both flippers and both feet visible, 10% clear margin on every side, nothing cropped. Exactly one character; no labels, writing, scenery or other characters.\nOutput: genuinely transparent alpha background. Character fills fully opaque. Crisp antialiased silhouette. No brown halo, outer glow, ground shadow, backdrop, black fill, vignette, white sticker edge or baked checkerboard. Preserve the reference images unchanged; use them as style guides only.\nAvoid: 3D toy/product photography, fluffy fur rendering, plastic sheen, strong gradients, highly rendered shading, huge sparkling anime eyes, generic emoji simplification, oversized accessories, detached bubbles or decorations.",
+          "refinement_prompt": "Use case: precise-object-edit. Edit target: the supplied mint-green melon-soda penguin character design. Make ONE SMALL correction only: add a small pale-apricot penguin upper beak immediately above the existing open pink smiling mouth, in the center of the face. The upper beak should be a softly rounded shallow triangle / little rounded bill, outlined in the exact same thick warm chocolate brown, about the width of one eye or slightly wider, and clearly separate from the white face. Keep the existing cheerful pink mouth beneath it so the penguin is smiling.\n\nPreserve EVERYTHING ELSE exactly: entire silhouette, composition, head and body proportions, small dot eyes, rosy cheeks, vanilla ice cream beret with red cherry and short striped straw, gingham green bow, cream scalloped bib with three bubble dots, melon-green romper with buttons, flippers and webbed feet, original muted milky pastel colors and gentle flat 2D shading. No added objects or text. Do not redesign, enlarge the eyes, or add gloss. Keep full body and margins. Genuinely transparent alpha background, crisp edges, no halo or shadow.",
+          "verification": {
+            "size": [
+              1199,
+              1312
+            ],
+            "mode": "RGBA",
+            "alpha_range": [
+              0,
+              255
+            ],
+            "visible_bounds_alpha_128": [
+              255,
+              116,
+              919,
+              1234
+            ],
+            "transparent_corners": true,
+            "copied_unchanged": true
+          }
+        },
+        {
+          "date": "2026-11-28",
+          "status": "Approved by user on 2026-11-28; canonical asset saved; game integration pending",
+          "tool": "built-in image_gen",
+          "name": "メロンソーダのペンギン・くちばし修正版",
+          "file": "melon-soda-penguin-v2.png",
+          "source": "/Users/t-shimada/.codex/generated_images/01a21ada-3eeb-7db3-a1b4-149c7fc6a1ab/exec-8b76b7b8-a500-4b05-9dd7-f91f940c02e2.png",
+          "edit_target": "docs/design-proposals/2026-11-28/melon-soda-penguin-v1.png",
+          "prompt": "Use case: precise-object-edit. Edit only the central beak/mouth area of this supplied melon-soda penguin design. The current face mistakenly has a small apricot beak stacked above a separate pink smiling mouth. REMOVE the entire pink open mouth, its brown U-shaped outline and all smile/tongue marks. Restore that region to the surrounding smooth cream face color. Give the penguin ONLY ONE small CLOSED pale-apricot beak, softly rounded triangular/lozenge shape with the same warm thick brown contour. Position this single beak centrally between the two eyes, just slightly below their horizontal centerline, approximately halfway between the pink cheek centers vertically. Keep it small and friendly. No separate smile or mouth underneath, no pink mouth interior, no tongue, no extra nose. The closed beak is the entire mouth.\n\nPreserve everything else: exact character identity, dot eyes, rosy cheeks, full silhouette, mint-green and cream palette, ice-cream beret with cherry and striped straw, gingham bow tie, scalloped bib and three bubble dots, outfit buttons, flippers and feet, pose, dimensions, framing and gentle flat 2D shading. No redesign, additional accessories, text or glow. Keep genuinely transparent background and full character visible.",
+          "verification": {
+            "size": [
+              1199,
+              1312
+            ],
+            "mode": "RGBA",
+            "alpha_range": [
+              0,
+              255
+            ],
+            "copied_unchanged": true
+          },
+          "approved_asset": "public/art/melon-soda-penguin.png"
+        }
+      ]
+    },
+    {
+      "kind": "caramel-fox",
+      "name": "キャラメルきつね",
+      "approved_on": "2026-11-28",
+      "file": "public/art/caramel-fox.png",
+      "sha256": "9610a304bd3d060d1af6c888d0a6d1b930333f408bcaecb8a6cb7fc248e616ff",
+      "size": [
+        1312,
+        1199
+      ],
+      "visible_bounds_alpha_128": [
+        296,
+        136,
+        1000,
+        1096
+      ],
+      "tool": "built-in image_gen",
+      "copied_unchanged": true,
+      "prompts_in_order": [
+        "Use case: stylized-concept. Asset: ONE new plush-prize mascot design proposal for ぽこぽこキャッチャー.\n\nImages 1 (rabbit), 2 (bear), and 3 (approved melon-soda penguin) are exact STYLE REFERENCES, not edit targets. Draw the fox as a member of THIS SAME COLLECTION, with the same very thick dark warm cocoa-brown rounded contour, milky pastel fills and restrained soft shading, large head with short small body, simple tiny brown facial marks and round pink cheeks. Match these reference sprites' illustrator and rendering, not generic kawaii stock art. No glossy highlights, dramatic shading, fur texture or 3D toy render.\n\nCharacter: キャラメルきつね (Caramel Fox). A baby fox with pale apricot-orange fur, warm creamy muzzle and two small fluffy cheek tufts, tall but softly rounded triangular ears with pale pink interiors, little brown-tipped paws, and a compact fluffy cream-tipped tail curled closely against one side of the body. The tail is visibly fox-like and pointed at its tip, but short and contained: the total character width should not exceed about 1.25 times the head width. Front-facing upright standing pose, both forepaws and both feet visible. Small happy upward-curved closed eyes and one tiny friendly fox mouth under a small brown nose; keep these facial marks simple like the bear reference, no extra mouth shapes or huge anime eyes.\n\nDistinctive dessert costume: a little wrapped-caramel-candy hat perched between the ears, consisting of one small soft golden caramel cube surrounded by cream-and-pale-apricot folded wrapper ends attached to the hat, all thick brown outlined. A short caramel-and-cream gingham capelet with a small cream bow at the neck, over a pale buttery-cream rounded romper with two small mint-green buttons and one caramel-square-shaped front pocket. Costume construction should be as clear and characterful as the rabbit's strawberry bow/frill and bear's pudding chef costume. Keep the ears, cheek tufts and tail readable. Use pale apricot, cream, soft caramel and a very small amount of muted mint. Everything attached to the character; no loose sweets.\n\nFull body centered, large but with 8–10% clear space at every edge. Exactly one fox, no text, labels, scenery, floor shadow, floating sparkles, stickers or frame. GENUINELY transparent alpha background; opaque character, crisp antialiased silhouette, no outer glow, brown halo, vignette or baked checkerboard. Existing reference assets must remain unchanged. This is a design preview, not a change to the game."
+      ],
+      "generation_history": [
+        {
+          "date": "2026-11-28",
+          "status": "Approved by user on 2026-11-28; canonical asset saved; game integration pending",
+          "tool": "built-in image_gen",
+          "name": "キャラメルきつね",
+          "file": "caramel-fox-v1.png",
+          "source": "/Users/t-shimada/.codex/generated_images/01a21ada-3eeb-7db3-a1b4-149c7fc6a1ab/exec-4c48e643-bf43-435c-b343-d00ef630afff.png",
+          "references": [
+            "public/art/rabbit.png",
+            "public/art/bear.png",
+            "public/art/melon-soda-penguin.png"
+          ],
+          "prompt": "Use case: stylized-concept. Asset: ONE new plush-prize mascot design proposal for ぽこぽこキャッチャー.\n\nImages 1 (rabbit), 2 (bear), and 3 (approved melon-soda penguin) are exact STYLE REFERENCES, not edit targets. Draw the fox as a member of THIS SAME COLLECTION, with the same very thick dark warm cocoa-brown rounded contour, milky pastel fills and restrained soft shading, large head with short small body, simple tiny brown facial marks and round pink cheeks. Match these reference sprites' illustrator and rendering, not generic kawaii stock art. No glossy highlights, dramatic shading, fur texture or 3D toy render.\n\nCharacter: キャラメルきつね (Caramel Fox). A baby fox with pale apricot-orange fur, warm creamy muzzle and two small fluffy cheek tufts, tall but softly rounded triangular ears with pale pink interiors, little brown-tipped paws, and a compact fluffy cream-tipped tail curled closely against one side of the body. The tail is visibly fox-like and pointed at its tip, but short and contained: the total character width should not exceed about 1.25 times the head width. Front-facing upright standing pose, both forepaws and both feet visible. Small happy upward-curved closed eyes and one tiny friendly fox mouth under a small brown nose; keep these facial marks simple like the bear reference, no extra mouth shapes or huge anime eyes.\n\nDistinctive dessert costume: a little wrapped-caramel-candy hat perched between the ears, consisting of one small soft golden caramel cube surrounded by cream-and-pale-apricot folded wrapper ends attached to the hat, all thick brown outlined. A short caramel-and-cream gingham capelet with a small cream bow at the neck, over a pale buttery-cream rounded romper with two small mint-green buttons and one caramel-square-shaped front pocket. Costume construction should be as clear and characterful as the rabbit's strawberry bow/frill and bear's pudding chef costume. Keep the ears, cheek tufts and tail readable. Use pale apricot, cream, soft caramel and a very small amount of muted mint. Everything attached to the character; no loose sweets.\n\nFull body centered, large but with 8–10% clear space at every edge. Exactly one fox, no text, labels, scenery, floor shadow, floating sparkles, stickers or frame. GENUINELY transparent alpha background; opaque character, crisp antialiased silhouette, no outer glow, brown halo, vignette or baked checkerboard. Existing reference assets must remain unchanged. This is a design preview, not a change to the game.",
+          "verification": {
+            "size": [
+              1312,
+              1199
+            ],
+            "mode": "RGBA",
+            "alpha_range": [
+              0,
+              255
+            ],
+            "visible_bounds_alpha_128": [
+              296,
+              136,
+              1000,
+              1096
+            ],
+            "copied_unchanged": true
+          },
+          "approved_asset": "public/art/caramel-fox.png"
+        }
+      ]
+    },
+    {
+      "kind": "banana-giraffe",
+      "name": "バナナキリン",
+      "approved_on": "2026-11-28",
+      "file": "public/art/banana-giraffe.png",
+      "sha256": "64bfe5a67503b967a59b668e4f8ad23d8ea0af49db908da0fbd857be6d7c66e9",
+      "size": [
+        1086,
+        1448
+      ],
+      "visible_bounds_alpha_128": [
+        167,
+        81,
+        919,
+        1389
+      ],
+      "tool": "built-in image_gen",
+      "copied_unchanged": true,
+      "prompts_in_order": [
+        "Use case: stylized-concept. Asset type: ONE new plush-prize mascot design proposal for the 2D children's crane game ぽこぽこキャッチャー. Image 1 (approved caramel fox), image 2 (rabbit), and image 3 (bear) are exact STYLE REFERENCES, not edit targets. Draw as the SAME illustrator and SAME collection: very thick dark warm cocoa-brown rounded contours, quiet milky pastel fills, restrained soft color variation, large head and small dressed body, tiny simple brown eyes, round soft pink cheek blush, friendly minimal face and short rounded limbs. Match these reference sprites precisely. No realistic fur, 3D render, plastic gloss, harsh gradients, sparkling anime eyes or abstract emoji simplification. Thoughtfully outlined costume details like the reference bow, frill, overalls and pockets.\n\nFull body front-facing upright plush mascot, centered, both small forepaws and both feet visible, no cropping, generous clear margin at all edges. Exactly ONE animal per image. All accessories attached, compact extremities suitable for a crane-game prize. Genuinely transparent alpha background, opaque character, crisp antialiased contour. No text, labels, scenery, floor, cast shadow, brown outer glow, halo, vignette, detached decorations or baked checkerboard. Reference images remain unchanged.\nCharacter: バナナキリン (Banana Giraffe). A gentle baby giraffe, butter-yellow fur with several distinctive softly rounded caramel-brown giraffe patches on cheeks, neck and visible limbs; warm cream muzzle; two small rounded brown-tipped ossicones and two soft leaf-shaped ears, all clearly visible. A moderately elongated neck is essential to the giraffe silhouette: taller than the other collection members, yet compact and cuddly, with a large rounded head rather than realistic proportions. Small brown dot eyes and a little happy open smile on the cream muzzle, rosy cheeks, small brown hoof tips. One short thin tail with a brown tuft curls close to the body.\nDistinctive fruit outfit: a small soft banana-shaped cap tucked to one side between the ears without hiding either horn, pale banana yellow with one cream peel flap. A mint-and-cream gingham bow tied at the base of the long neck. Rounded creamy-yellow short overalls with tiny mint shoulder buttons and an attached banana-shaped front pocket, clearly outlined like the bear's costume. Keep a long enough exposed patched neck to read unmistakably as a giraffe, not a yellow bear or rabbit. Cheerful banana-and-milk colors, calm toddler-friendly expression. No loose fruit or held objects."
+      ],
+      "generation_history": [
+        {
+          "references": [
+            "public/art/caramel-fox.png",
+            "public/art/rabbit.png",
+            "public/art/bear.png"
+          ],
+          "id": "banana-giraffe-v1",
+          "name": "バナナキリン",
+          "file": "banana-giraffe-v1.png",
+          "source": "/Users/t-shimada/.codex/generated_images/01a21ada-3eeb-7db3-a1b4-149c7fc6a1ab/exec-1dfa2f63-d529-43da-ab1c-a4a40892a222.png",
+          "prompt": "Use case: stylized-concept. Asset type: ONE new plush-prize mascot design proposal for the 2D children's crane game ぽこぽこキャッチャー. Image 1 (approved caramel fox), image 2 (rabbit), and image 3 (bear) are exact STYLE REFERENCES, not edit targets. Draw as the SAME illustrator and SAME collection: very thick dark warm cocoa-brown rounded contours, quiet milky pastel fills, restrained soft color variation, large head and small dressed body, tiny simple brown eyes, round soft pink cheek blush, friendly minimal face and short rounded limbs. Match these reference sprites precisely. No realistic fur, 3D render, plastic gloss, harsh gradients, sparkling anime eyes or abstract emoji simplification. Thoughtfully outlined costume details like the reference bow, frill, overalls and pockets.\n\nFull body front-facing upright plush mascot, centered, both small forepaws and both feet visible, no cropping, generous clear margin at all edges. Exactly ONE animal per image. All accessories attached, compact extremities suitable for a crane-game prize. Genuinely transparent alpha background, opaque character, crisp antialiased contour. No text, labels, scenery, floor, cast shadow, brown outer glow, halo, vignette, detached decorations or baked checkerboard. Reference images remain unchanged.\nCharacter: バナナキリン (Banana Giraffe). A gentle baby giraffe, butter-yellow fur with several distinctive softly rounded caramel-brown giraffe patches on cheeks, neck and visible limbs; warm cream muzzle; two small rounded brown-tipped ossicones and two soft leaf-shaped ears, all clearly visible. A moderately elongated neck is essential to the giraffe silhouette: taller than the other collection members, yet compact and cuddly, with a large rounded head rather than realistic proportions. Small brown dot eyes and a little happy open smile on the cream muzzle, rosy cheeks, small brown hoof tips. One short thin tail with a brown tuft curls close to the body.\nDistinctive fruit outfit: a small soft banana-shaped cap tucked to one side between the ears without hiding either horn, pale banana yellow with one cream peel flap. A mint-and-cream gingham bow tied at the base of the long neck. Rounded creamy-yellow short overalls with tiny mint shoulder buttons and an attached banana-shaped front pocket, clearly outlined like the bear's costume. Keep a long enough exposed patched neck to read unmistakably as a giraffe, not a yellow bear or rabbit. Cheerful banana-and-milk colors, calm toddler-friendly expression. No loose fruit or held objects.",
+          "verification": {
+            "size": [
+              1086,
+              1448
+            ],
+            "mode": "RGBA",
+            "alpha_range": [
+              0,
+              255
+            ],
+            "visible_bounds_alpha_128": [
+              167,
+              81,
+              919,
+              1389
+            ],
+            "copied_unchanged": true
+          },
+          "approved_asset": "public/art/banana-giraffe.png"
+        }
+      ]
+    },
+    {
+      "kind": "dandelion-lion",
+      "name": "たんぽぽライオン",
+      "approved_on": "2026-11-28",
+      "file": "public/art/dandelion-lion.png",
+      "sha256": "62b17d39e2b6dc6112cc588eaa1aed7e49adbc48bb9959910b5abb2062791203",
+      "size": [
+        1312,
+        1199
+      ],
+      "visible_bounds_alpha_128": [
+        261,
+        95,
+        1033,
+        1113
+      ],
+      "tool": "built-in image_gen",
+      "copied_unchanged": true,
+      "prompts_in_order": [
+        "Use case: stylized-concept. Asset type: ONE new plush-prize mascot design proposal for the 2D children's crane game ぽこぽこキャッチャー. Image 1 (approved caramel fox), image 2 (rabbit), and image 3 (bear) are exact STYLE REFERENCES, not edit targets. Draw as the SAME illustrator and SAME collection: very thick dark warm cocoa-brown rounded contours, quiet milky pastel fills, restrained soft color variation, large head and small dressed body, tiny simple brown eyes, round soft pink cheek blush, friendly minimal face and short rounded limbs. Match these reference sprites precisely. No realistic fur, 3D render, plastic gloss, harsh gradients, sparkling anime eyes or abstract emoji simplification. Thoughtfully outlined costume details like the reference bow, frill, overalls and pockets.\n\nFull body front-facing upright plush mascot, centered, both small forepaws and both feet visible, no cropping, generous clear margin at all edges. Exactly ONE animal per image. All accessories attached, compact extremities suitable for a crane-game prize. Genuinely transparent alpha background, opaque character, crisp antialiased contour. No text, labels, scenery, floor, cast shadow, brown outer glow, halo, vignette, detached decorations or baked checkerboard. Reference images remain unchanged.\nCharacter: たんぽぽライオン (Dandelion Lion). A friendly baby lion in pale golden apricot, a creamy muzzle and belly, two small rounded ears, a very small dark brown rounded nose and one simple curved happy smile, gently closed happy eyes and pink cheeks. Around its head is a lush compact butter-yellow lion's mane with a scalloped flower-petal silhouette inspired by a dandelion bloom. Use several softly rounded chunky tufts, not thin sharp spikes or a plain circular badge. Its small clothed body, two distinct forepaws, two rounded feet and short curved tail with a fluffy golden tip must be visible and make it clearly a lion. The tail stays close beside the body.\nDistinctive meadow outfit: a sage-mint gingham little vest over a warm cream romper, small cream bow at the neck, two tiny golden buttons and one rounded leaf-shaped front pocket with a small embroidered golden dandelion flower motif. A pair of small sage leaf-shaped collar flaps nestles under the mane, visually connecting the yellow dandelion mane and the costume. Match the reference's cute, clear costume construction and simple bold lines. No crown, no detached flowers, no objects held in the paws, no fierce teeth or claws. Warm and reassuring, like a shy sunny companion."
+      ],
+      "generation_history": [
+        {
+          "references": [
+            "public/art/caramel-fox.png",
+            "public/art/rabbit.png",
+            "public/art/bear.png"
+          ],
+          "id": "dandelion-lion-v1",
+          "name": "たんぽぽライオン",
+          "file": "dandelion-lion-v1.png",
+          "source": "/Users/t-shimada/.codex/generated_images/01a21ada-3eeb-7db3-a1b4-149c7fc6a1ab/exec-79b31938-eebc-4fb1-abca-059ee6a8e77f.png",
+          "prompt": "Use case: stylized-concept. Asset type: ONE new plush-prize mascot design proposal for the 2D children's crane game ぽこぽこキャッチャー. Image 1 (approved caramel fox), image 2 (rabbit), and image 3 (bear) are exact STYLE REFERENCES, not edit targets. Draw as the SAME illustrator and SAME collection: very thick dark warm cocoa-brown rounded contours, quiet milky pastel fills, restrained soft color variation, large head and small dressed body, tiny simple brown eyes, round soft pink cheek blush, friendly minimal face and short rounded limbs. Match these reference sprites precisely. No realistic fur, 3D render, plastic gloss, harsh gradients, sparkling anime eyes or abstract emoji simplification. Thoughtfully outlined costume details like the reference bow, frill, overalls and pockets.\n\nFull body front-facing upright plush mascot, centered, both small forepaws and both feet visible, no cropping, generous clear margin at all edges. Exactly ONE animal per image. All accessories attached, compact extremities suitable for a crane-game prize. Genuinely transparent alpha background, opaque character, crisp antialiased contour. No text, labels, scenery, floor, cast shadow, brown outer glow, halo, vignette, detached decorations or baked checkerboard. Reference images remain unchanged.\nCharacter: たんぽぽライオン (Dandelion Lion). A friendly baby lion in pale golden apricot, a creamy muzzle and belly, two small rounded ears, a very small dark brown rounded nose and one simple curved happy smile, gently closed happy eyes and pink cheeks. Around its head is a lush compact butter-yellow lion's mane with a scalloped flower-petal silhouette inspired by a dandelion bloom. Use several softly rounded chunky tufts, not thin sharp spikes or a plain circular badge. Its small clothed body, two distinct forepaws, two rounded feet and short curved tail with a fluffy golden tip must be visible and make it clearly a lion. The tail stays close beside the body.\nDistinctive meadow outfit: a sage-mint gingham little vest over a warm cream romper, small cream bow at the neck, two tiny golden buttons and one rounded leaf-shaped front pocket with a small embroidered golden dandelion flower motif. A pair of small sage leaf-shaped collar flaps nestles under the mane, visually connecting the yellow dandelion mane and the costume. Match the reference's cute, clear costume construction and simple bold lines. No crown, no detached flowers, no objects held in the paws, no fierce teeth or claws. Warm and reassuring, like a shy sunny companion.",
+          "verification": {
+            "size": [
+              1312,
+              1199
+            ],
+            "mode": "RGBA",
+            "alpha_range": [
+              0,
+              255
+            ],
+            "visible_bounds_alpha_128": [
+              261,
+              95,
+              1033,
+              1113
+            ],
+            "copied_unchanged": true
+          },
+          "approved_asset": "public/art/dandelion-lion.png"
+        }
+      ]
+    }
+  ]
+}

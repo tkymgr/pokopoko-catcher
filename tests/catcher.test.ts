@@ -199,3 +199,18 @@ test('refilling an empty cabinet changes the random pile but retrying a non-empt
     assert.ok(fresh.every(p=>!original.some(q=>p.id===q.id)));
   }finally{run.dispose();}
 });
+
+test('eight-character piles include every new character and keep all physical prizes after settling',()=>{
+  const kinds=['rabbit','bear','sheep','dragon','melon-soda-penguin','caramel-fox','banana-giraffe','dandelion-lion'] as const;
+  for(const fps of [30,60,120])for(const seed of [1,5,21]) {
+    const run=setup(fps,[...kinds],false,undefined,'pile',seed);
+    try {
+      run.wait(10);const prizes=run.world.snapshot().prizes;
+      assert.equal(prizes.length,8);assert.equal(run.game.progress.catches,0);
+      assert.equal(new Set(prizes.map(p=>p.kind)).size,8);
+      assert.ok(prizes.every(p=>Number.isFinite(p.x+p.y+p.angle)&&p.y>-.1));
+      assert.ok(prizes.some(p=>p.bounds.bottom>.4));
+      console.log('eight-character pile',fps,seed,'stable');
+    }finally{run.dispose();}
+  }
+});

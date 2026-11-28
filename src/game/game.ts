@@ -1,3 +1,4 @@
+import { TOYS as CATALOG, emptyCollection, ORIGINAL_KINDS } from './catalog.ts';
 import type { GameState, Progress, Toy, ToyDefinition, ToyKind } from './types.ts';
 
 export const WORLD = {
@@ -7,18 +8,14 @@ export const WORLD = {
 } as const;
 
 export const MAX_COUNT = 1_000_000_000;
-export const TOYS: readonly ToyDefinition[] = [
-  { kind: 'rabbit', name: 'いちごうさぎ', description: 'いちごのぼうしが おきにいり。おみみをぴょこん！', color: '#efb6b5', asset: '/art/rabbit.png' },
-  { kind: 'bear', name: 'ぷりんくま', description: 'おいしいプリンを つくるのが だいすき。', color: '#edc581', asset: '/art/bear.png' },
-  { kind: 'sheep', name: 'くもひつじ', description: 'ふわふわのくもで いつも おひるね。', color: '#c7b1d8', asset: '/art/sheep.png' },
-  { kind: 'dragon', name: 'ほしドラゴン', description: 'ほしのしっぽで きらきら ごあいさつ。', color: '#a9d9c2', asset: '/art/dragon.png' },
-];
+// The original SVG model remains a four-character regression fixture.
+export const TOYS: readonly ToyDefinition[] = CATALOG.filter(t=>(ORIGINAL_KINDS as readonly string[]).includes(t.kind));
 
 const GRAVITY = 760;
 const PENDULUM_LENGTH = 230;
 const BODY_HANGER = WORLD.hangerLength;
 const MAX_SWING = 25 * Math.PI / 180;
-const GRIP_SHAPE: Record<ToyKind, number> = { rabbit: 1, bear: 0.97, sheep: 1.04, dragon: 0.99 };
+const GRIP_SHAPE: Record<ToyKind, number> = { rabbit: 1, bear: 0.97, sheep: 1.04, dragon: 0.99, 'melon-soda-penguin':1, 'caramel-fox':1, 'banana-giraffe':1, 'dandelion-lion':1 };
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const countUp = (value: number) => Math.min(MAX_COUNT, value + 1);
 const smooth = (t: number) => { const v = clamp(t, 0, 1); return v * v * (3 - 2 * v); };
@@ -27,7 +24,7 @@ const approach = (value: number, target: number, distance: number) => value < ta
 
 export function createProgress(): Progress {
   return {
-    version: 1, collection: { rabbit: 0, bear: 0, sheep: 0, dragon: 0 },
+    version: 1, collection: emptyCollection(),
     settings: { sound: true, assist: false },
     attempts: 0, grabs: 0, catches: 0, slips: 0, lastAttemptSlipped: false,
   };

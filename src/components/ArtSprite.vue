@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { ToyKind } from '../game/types.ts';
 
-type ArtKind = 'rabbit' | 'bear' | 'sheep' | 'dragon' | 'whale' | 'marquee';
+type ArtKind = ToyKind | 'whale' | 'marquee';
 type SvgLength = number | string;
 
 const props = withDefaults(defineProps<{
@@ -19,6 +20,10 @@ const art: Record<ArtKind, { width: number; height: number; bounds: readonly num
   bear: { width: 1312, height: 1199, bounds: [279, 72, 1020, 1105] },
   sheep: { width: 1536, height: 1024, bounds: [208, 81, 1317, 963] },
   dragon: { width: 1536, height: 1024, bounds: [146, 149, 1389, 882] },
+  'melon-soda-penguin': {width:1199,height:1312,bounds:[246,116,914,1246]},
+  'caramel-fox': {width:1312,height:1199,bounds:[296,136,1000,1096]},
+  'banana-giraffe': {width:1086,height:1448,bounds:[167,81,919,1389]},
+  'dandelion-lion': {width:1312,height:1199,bounds:[261,95,1033,1113]},
   whale: { width: 1752, height: 897, bounds: [269, 125, 1557, 805] },
   marquee: { width: 1902, height: 827, bounds: [15, 17, 1887, 819] },
 };

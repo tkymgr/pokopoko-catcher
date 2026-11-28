@@ -1,4 +1,4 @@
-export type ToyKind = 'rabbit' | 'bear' | 'sheep' | 'dragon';
+export type ToyKind = 'rabbit' | 'bear' | 'sheep' | 'dragon' | 'melon-soda-penguin' | 'caramel-fox' | 'banana-giraffe' | 'dandelion-lion';
 export type Phase = 'idle' | 'aligning' | 'descending' | 'closing' | 'lifting' | 'carrying' | 'releasing' | 'falling' | 'returning' | 'success' | 'miss';
 
 export interface ToyDefinition {

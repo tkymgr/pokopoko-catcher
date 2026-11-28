@@ -100,3 +100,32 @@ test('invalid balances/settings cannot be saved and bad primary data never repla
   assert.equal(saveProgress(progress, storage), true);
   assert.equal(storage.entries.get(BACKUP_KEY), backup);
 });
+
+// An actual v1 envelope shape from the original four-character format, with its original checksum.
+const oldFourSave='{"format":"pokopoko-catcher-save","checksum":"ec9c6c49","progress":{"version":1,"collection":{"rabbit":2,"bear":0,"sheep":0,"dragon":1},"settings":{"sound":false,"assist":true},"attempts":7,"grabs":5,"catches":3,"slips":2,"lastAttemptSlipped":true}}';
+
+test('four-character v1 records gain only zeroed new counters without rewriting the original or losing progress',()=>{
+  const storage=new MemoryStorage();storage.entries.set(SAVE_KEY,oldFourSave);
+  const loaded=loadProgress(storage);
+  assert.equal(loaded.status,'loaded');assert.equal(loaded.progress.version,1);
+  assert.equal(loaded.progress.collection.rabbit,2);assert.equal(loaded.progress.collection.dragon,1);
+  for(const kind of ['melon-soda-penguin','caramel-fox','banana-giraffe','dandelion-lion'] as const)assert.equal(loaded.progress.collection[kind],0);
+  assert.equal(loaded.progress.attempts,7);assert.equal(loaded.progress.catches,3);
+  assert.deepEqual(loaded.progress.settings,{sound:false,assist:true});
+  assert.equal(storage.writes,0);assert.equal(storage.entries.get(SAVE_KEY),oldFourSave);
+  loaded.progress.collection['banana-giraffe']=1;loaded.progress.catches++;loaded.progress.grabs++;
+  assert.equal(saveProgress(loaded.progress,storage),true);
+  assert.equal(storage.entries.get(BACKUP_KEY),oldFourSave);
+  assert.deepEqual(loadProgress(storage).progress,loaded.progress);
+  assert.deepEqual(importProgress(oldFourSave).collection, {...createProgress().collection,rabbit:2,dragon:1});
+});
+
+test('missing original counters and malformed added counters are still rejected and preserved',()=>{
+  const broken='{"format":"pokopoko-catcher-save","checksum":"d3a2e305","progress":{"version":1,"collection":{"rabbit":2,"sheep":0,"dragon":1},"settings":{"sound":false,"assist":true},"attempts":7,"grabs":5,"catches":3,"slips":2,"lastAttemptSlipped":true}}';
+  const storage=new MemoryStorage();storage.entries.set(SAVE_KEY,broken);
+  assert.equal(loadProgress(storage).status,'invalid');assert.equal(storage.entries.get(SAVE_KEY),broken);assert.equal(storage.writes,0);
+  for(const bad of [null,-1,'1']) {
+    const p=createProgress();Object.assign(p.collection,{'caramel-fox':bad});
+    assert.equal(saveProgress(p,storage),false);
+  }
+});

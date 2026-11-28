@@ -1,4 +1,5 @@
-import { createProgress, MAX_COUNT, TOYS } from './game.ts';
+import { TOYS, ADDED_KINDS } from './catalog.ts';
+import { createProgress, MAX_COUNT } from './game.ts';
 import type { LoadProgressResult, Progress, StorageLike, ToyKind } from './types.ts';
 
 export const SAVE_KEY = 'pokopoko-catcher.save.v1';
@@ -25,7 +26,10 @@ function validate(value: unknown): Progress {
   if (source.version !== 1) throw new Error('このバージョンの記録には対応していません。');
   const collectionRaw = record(source.collection);
   const collection = {} as Record<ToyKind, number>;
-  for (const toy of TOYS) collection[toy.kind] = count(collectionRaw[toy.kind]);
+  for (const toy of TOYS) {
+    const added=(ADDED_KINDS as readonly string[]).includes(toy.kind);
+    collection[toy.kind]=added&&!Object.hasOwn(collectionRaw,toy.kind)?0:count(collectionRaw[toy.kind]);
+  }
   const settings = record(source.settings);
   if (typeof settings.sound !== 'boolean' || typeof settings.assist !== 'boolean' || typeof source.lastAttemptSlipped !== 'boolean') throw new Error('設定の記録が正しくありません。');
   const progress: Progress = {

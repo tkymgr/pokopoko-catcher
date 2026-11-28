@@ -1,10 +1,11 @@
+import { TOYS } from '../game/catalog.ts';
 import type { ToyKind } from '../game/types.ts';
 import type { Bounds } from './contracts.ts';
 import { CABINET } from './contracts.ts';
 import { PRIZE_ART, visibleBounds } from './prize-shapes.ts';
 
 export type PrizePlacement={kind:ToyKind;x:number;y:number;angle:number};
-export const DEFAULT_KINDS:readonly ToyKind[]=['rabbit','bear','sheep','dragon'];
+export const DEFAULT_KINDS:readonly ToyKind[]=TOYS.map(t=>t.kind);
 
 /** Exact bounds of the rotated primitive boxes, used only for non-overlapping initial placement. */
 function shapeBounds(p:PrizePlacement):Bounds {

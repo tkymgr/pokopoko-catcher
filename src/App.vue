@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import ArtSprite from './components/ArtSprite.vue';
+import { TOYS } from './game/catalog.ts';
 import CatcherStage from './components/CatcherStage.vue';
 import ChuteArt from './components/ChuteArt.vue';
 import { CHUTE_SCREEN } from './physics/contracts.ts';
 import type { PhysicalState } from './game/physics-round.ts';
 import UiIcon from './components/UiIcon.vue';
-import { createGame, TOYS, WORLD } from './game/game';
+import { createGame, WORLD } from './game/game';
 import { loadProgress, saveProgress } from './game/storage';
 import { ToyAudio } from './game/audio';
 import type { Phase } from './game/types';
@@ -75,7 +76,7 @@ function receiveFrame(next:PhysicalState) {
   sound.enabled=next.progress.settings.sound;
   transitionAudio(previous.phase);
   if(!previous.heldId&&next.heldId)sound.play('lift');
-  if(previous.progress!==next.progress)persist();
+  if(!previous.loading&&previous.progress!==next.progress)persist();
   if(next.result&&next.result!==previous.result) {
     direction=0;dragging=false;
     if(next.result.outcome==='catch') {
@@ -199,6 +200,7 @@ onBeforeUnmount(() => {
         <div class="cabinet-top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="stage-wrap">
           <div class="stage-message" :class="{ 'message-oops': canRetry }" role="status" aria-live="polite"><span aria-hidden="true">{{ canRetry ? '◌' : '✦' }}</span>{{ message }}</div>
+          <div class="stage-art">
           <svg ref="stage" class="play-stage" viewBox="0 0 1000 500" role="img" aria-label="左側に向きの違うぬいぐるみの山、右端に取り出し穴。アームは穴の上からスタートします。タッチした位置や左右ボタンで、自分で狙いを合わせます。" @pointerdown.prevent="startAim" @pointermove="dragAim" @pointerup="stopAim" @pointercancel="stopAim" @lostpointercapture="stopAim">
             <defs>
               <pattern id="soft-dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="3.1" fill="#eebf93" opacity=".36" /></pattern>
@@ -229,6 +231,7 @@ onBeforeUnmount(() => {
             <ChuteArt layer="front" />
             <path d="M21 55v350M979 55v320" stroke="#fffdf5" opacity=".65" stroke-width="9" stroke-linecap="round" />
           </svg>
+          </div>
         </div>
 
         <div class="control-deck">
@@ -238,7 +241,7 @@ onBeforeUnmount(() => {
             <button ref="primary" class="grab-button" :class="{ 'is-busy': busy, 'is-retry': canRetry }" :disabled="busy" @click="pressGrab"><span class="grab-spark">✦</span><span>{{ buttonText }}</span><span class="grab-spark">✦</span></button>
             <button class="move-button" :disabled="!ready" aria-label="アームを右へ動かす" @pointerdown.prevent="startMove(1, $event)" @pointerup="stopInput" @pointercancel="stopInput" @lostpointercapture="stopInput" @click="($event.detail === 0) && nudge(60)"><UiIcon name="right" :size="35" /></button>
           </div>
-          <button class="collection-shortcut" @click="openModal('collection')"><UiIcon name="book" :size="26" /><span>なかま<span class="collection-number">{{ completed }}<small> / 4</small></span></span></button>
+          <button class="collection-shortcut" @click="openModal('collection')"><UiIcon name="book" :size="26" /><span>なかま<span class="collection-number">{{ completed }}<small> / {{ TOYS.length }}</small></span></span></button>
         </div>
         <div class="cabinet-foot"><i></i><span>POKO POKO TOY CLUB</span><i></i></div>
       </section>
@@ -261,8 +264,8 @@ onBeforeUnmount(() => {
         <h2 id="win-title">とれたー！</h2>
         <div class="prize-spotlight"><span class="prize-spark one">✦</span><ArtSprite v-if="wonToy" :kind="wonToy.kind" width="215" height="205" /><span class="prize-spark two">✧</span></div>
         <h3>{{ wonToy?.name }}</h3>
-        <p>{{ completed === 4 ? 'みんな そろったね！ また あそぼう！' : wonToy?.description }}</p>
-        <div class="collection-progress" :aria-label="`コレクション${completed}種類`"><span v-for="i in 4" :key="i" :class="{ filled: i <= completed }">★</span></div>
+        <p>{{ completed === TOYS.length ? 'みんな そろったね！ また あそぼう！' : wonToy?.description }}</p>
+        <div class="collection-progress" :aria-label="`コレクション${completed}種類`"><span v-for="i in TOYS.length" :key="i" :class="{ filled: i <= completed }">★</span></div>
         <button class="primary-action" @click="anotherRound">もういっかい あそぶ <UiIcon name="right" :size="23" /></button>
       </section>
     </div>
@@ -271,7 +274,7 @@ onBeforeUnmount(() => {
       <section ref="dialog" class="info-card" :class="{ 'collection-card': activeModal === 'collection' }" role="dialog" aria-modal="true" :aria-labelledby="activeModal === 'collection' ? 'collection-title' : 'settings-title'">
         <button class="icon-button modal-close" @click="closeModal" aria-label="とじる"><UiIcon name="close" /></button>
         <template v-if="activeModal === 'collection'">
-          <span class="eyebrow">POKO POKO FRIENDS</span><h2 id="collection-title">なかまの おへや</h2><p class="modal-intro">{{ completed === 4 ? 'みんな あつまったね。なかよく あそぼう！' : `${completed} / 4 しゅるいの なかまに であったよ` }}</p>
+          <span class="eyebrow">POKO POKO FRIENDS</span><h2 id="collection-title">なかまの おへや</h2><p class="modal-intro">{{ completed === TOYS.length ? 'みんな あつまったね。なかよく あそぼう！' : `${completed} / ${TOYS.length} しゅるいの なかまに であったよ` }}</p>
           <div class="collection-grid"><article v-for="toy in TOYS" :key="toy.kind" class="friend-card" :class="{ waiting: !state.progress.collection[toy.kind] }" :style="{ '--friend-color': toy.color }"><div class="friend-art"><ArtSprite :kind="toy.kind" width="150" height="140" /></div><h3>{{ toy.name }}</h3><p>{{ toy.description }}</p><span class="friend-count">{{ state.progress.collection[toy.kind] ? `${state.progress.collection[toy.kind]} こ あつめたよ` : 'キャッチして あいにきてね' }}</span></article></div>
           <button class="primary-action" @click="closeModal">あそびに もどる <UiIcon name="right" :size="22" /></button>
         </template>
@@ -288,7 +291,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.stage-art{position:relative}
 .stage-front{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .stage-message{z-index:3}
+.friend-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shelf-heading{display:none}
+.friend-chip{min-width:0}
+.friend-chip>span:not(.friend-check){overflow-wrap:anywhere}
+.friend-card h3{white-space:normal;min-height:2.6em;font-size:12px}
+.collection-progress{font-size:clamp(16px,3vw,25px)}
 .grab-button{white-space:nowrap;font-size:clamp(15px,2.6vw,24px)}
+@media(min-width:1000px) and (max-height:850px){
+  .game-shell{width:min(1060px,calc((100dvh - 354px)*2))}
+}
 </style>

@@ -313,7 +313,7 @@ test('all four characters remain collectible and a completed cabinet refills onl
     assert.equal(state.result?.kind, toy.kind);
     assert.equal(state.result?.outcome, 'catch');
   }
-  assert.deepEqual(state.progress.collection, { rabbit: 1, bear: 1, sheep: 1, dragon: 1 });
+  assert.deepEqual(state.progress.collection, { ...createProgress().collection, rabbit: 1, bear: 1, sheep: 1, dragon: 1 });
   assert.equal(state.toys.length, 0);
   const next = nextRound(state);
   assert.equal(next.toys.length, 4);
