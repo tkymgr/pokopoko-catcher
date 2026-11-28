@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 
 import ArtSprite from './components/ArtSprite.vue';
 import { TOYS } from './game/catalog.ts';
 import CatcherStage from './components/CatcherStage.vue';
+// CatcherStage owns the engine; Vue receives plain snapshots only.
 import ChuteArt from './components/ChuteArt.vue';
 import { CHUTE_SCREEN } from './physics/contracts.ts';
 import type { PhysicalState } from './game/physics-round.ts';

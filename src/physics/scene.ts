@@ -32,6 +32,7 @@ export async function createBearScene(canvas:HTMLCanvasElement, report:(height:n
     const whale=await art('whale',2.15,1.14,new pc.Vec4(269/1752,(897-805)/897,1288/1752,680/897));
     const fingers=[-1,1].map(side=>createFingerVisual(app.root,side,brown,cream,material('#f5aabd')));
     let paused=false;
+    let disposed=false;
     let debug=false;
     const outline = (x:number,y:number,w:number,h:number,angle:number) => {
       const a=angle*Math.PI/180, c=Math.cos(a), sn=Math.sin(a);
@@ -60,6 +61,6 @@ export async function createBearScene(canvas:HTMLCanvasElement, report:(height:n
     const visibility = () => { app.timeScale = document.hidden || paused ? 0 : 1; };
     document.addEventListener('visibilitychange', visibility);
     const resize=new ResizeObserver(fit);resize.observe(canvas.parentElement!);fit();visibility();app.start();
-    return {aimAtFraction:(x:number)=>sim.aim((x-.5)*camera.camera!.orthoHeight*2*camera.camera!.aspectRatio),get sim(){return sim;},resetDrop:()=>{sim.dispose();sim=new BearWorld(app,{y:3,angle:65});},debug:(value:boolean)=>{debug=value;},pause:(v:boolean)=>{paused=v;visibility();},dispose:()=>{resize.disconnect();document.removeEventListener('visibilitychange',visibility);sim.dispose();app.destroy();materials.forEach(m=>m.destroy());}};
+    return {aimAtFraction:(x:number)=>sim.aim((x-.5)*camera.camera!.orthoHeight*2*camera.camera!.aspectRatio),get sim(){return sim;},resetDrop:()=>{sim.dispose();sim=new BearWorld(app,{y:3,angle:65});},debug:(value:boolean)=>{debug=value;},pause:(v:boolean)=>{paused=v;visibility();},dispose:()=>{if(disposed)return;disposed=true;resize.disconnect();document.removeEventListener('visibilitychange',visibility);sim.dispose();for(const child of [...app.root.children])child.destroy();materials.forEach(m=>m.destroy());app.destroy();}};
   }catch(error){sim.dispose();app.destroy();throw error;}
 }

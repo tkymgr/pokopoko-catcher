@@ -16,13 +16,20 @@ export async function createCatcherScene(canvas:HTMLCanvasElement,progress:Progr
   const materials:pc.StandardMaterial[]=[], meshes:pc.Mesh[]=[], assets:pc.Asset[]=[];
   let resize:ResizeObserver|undefined;
   let paused=false;
+  let disposed=false;
   const visibility=()=>{app.timeScale=document.hidden||paused?0:1;};
   const material=(color:string)=>{
     const m=new pc.StandardMaterial();m.useLighting=false;m.diffuse.set(0,0,0);m.emissive=new pc.Color().fromString(color);m.update();materials.push(m);return m;
   };
   const dispose=()=>{
+    if(disposed)return;
+    disposed=true;
     resize?.disconnect();document.removeEventListener('visibilitychange',visibility);
-    world.dispose();app.destroy();assets.forEach(a=>a.unload());materials.forEach(m=>m.destroy());meshes.forEach(m=>m.destroy());
+    world.dispose();
+    // GPU-backed resources must be released before app.destroy() destroys the device.
+    for(const child of [...app.root.children])child.destroy();
+    materials.forEach(m=>m.destroy());meshes.forEach(m=>m.destroy());assets.forEach(a=>a.unload());
+    app.destroy();
   };
   try {
     app.setCanvasFillMode(pc.FILLMODE_NONE,canvas.clientWidth,canvas.clientHeight);
@@ -74,6 +81,7 @@ export async function createCatcherScene(canvas:HTMLCanvasElement,progress:Progr
     });
     const fit=()=>{
       const width=canvas.parentElement!.clientWidth,height=canvas.parentElement!.clientHeight;
+      if(width<=0||height<=0)return;
       // Match the SVG backdrop's xMidYMid meet, including any narrow-screen letterboxing.
       camera.camera!.orthoHeight=Math.max(CABINET.height,CABINET.width/(width/height))/(2*CABINET.scale);
       app.resizeCanvas(width,height);
